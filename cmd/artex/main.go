@@ -246,7 +246,7 @@ func run() int {
 	ungatedActive := 0
 	if tasks, err := mgr.PG().ListTasks(); err == nil {
 		for _, t := range tasks {
-			if t.Status != "completed" && t.Status != "failed" && t.Status != "stopped" && !t.TargetGate {
+			if !db.IsTerminal(t.Status) && !t.TargetGate {
 				ungatedActive++
 			}
 		}
